@@ -1,0 +1,39 @@
+---
+import { getCollection } from "astro:content";
+
+import Layout from "../../layouts/Layout.astro";
+import Card from "../../components/Card.astro";
+import Header from "../../components/Header.astro";
+import Hero from "../../components/Hero.astro";
+
+const posts = (await getCollection("tips")).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+---
+
+<Layout title="Welcome to Astro">
+  <main class="mx-auto w-full max-w-3xl px-4">
+    <Header title="Astro build tips!" />
+    <Hero />
+    <section>
+      <h2 class="mb-4 text-2xl font-bold tracking-tight text-gray-900">
+        Latest Posts
+      </h2>
+      <ul role="list" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {
+          posts.map((post) => (
+            <Card
+              title={post.data.title}
+              description={post.data.description}
+              href={`/posts/${post.id}`}
+              pubDate={post.data.pubDate}
+              image={post.data.image}
+              tags={post.data.tags}
+              slug={post.id}
+            />
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+</Layout>

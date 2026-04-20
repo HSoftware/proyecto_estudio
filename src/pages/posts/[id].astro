@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Base from "../../layouts/Base.astro";
+import Post from "../../layouts/Post.astro";
+import { Header } from "../../components/Header";
+
+// 1. Generar las rutas para cada archivo .md
+export async function getStaticPaths() {
+  const posts = await getCollection("tips");
+  return posts.map((post) => ({
+    params: { id: post.id }, // El nombre del archivo se vuelve el parámetro de la URL
+    props: { post },
+  }));
+}
+
+// 2. Obtener el post que corresponde a esta página
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={post.data.title}>
+  <Header title={post.data.title} />
+  <Post content={post.data}>
+    <Content />
+  </Post>
+</Base>

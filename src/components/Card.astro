@@ -1,26 +1,70 @@
 ---
 interface Props {
   title: string;
-  time: string;
-  tags: string;
-}   
+  description: string;
+  href: string;
+  pubDate: Date; // Añadimos la fecha
+  tags: string[]; // Añadimos los tags
+  image?: string | null; // Añadimos la imagen (opcional)
+  slug: string; // Añadimos el slug para la URL
+}
 
-const { title, time, tags } = Astro.props;
+const { href, title, description, pubDate, tags, image, slug } = Astro.props;
+
+// Formateamos la fecha a un formato legible en español
+const formattedDate = pubDate.toLocaleDateString("es-ES", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
 ---
 
-<article class="rounded-[10px] border border-gray-200 bg-white px-4 pt-12 pb-4">
-  <time datetime="2022-10-10" class="block text-xs text-gray-500"> {time} </time>
+<li
+  class="group list-none rounded-xl border border-slate-200 bg-white p-5 transition-all hover:shadow-lg"
+>
+  <a href={href} class="flex h-full flex-col">
+    {/* Imagen: Solo se renderiza si existe en el frontmatter */}
+    {
+      image && (
+        <div class="mb-4 overflow-hidden rounded-lg">
+          <img
+            src={image}
+            alt={title}
+            class="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+        </div>
+      )
+    }
 
-  <a href="#">
-    <h3 class="mt-0.5 text-lg font-medium text-gray-900">
+    {
+      /* Fecha: Usamos pubDate para el atributo técnico y formattedDate para el usuario */
+    }
+    <time
+      datetime={pubDate.toISOString()}
+      class="text-[10px] font-bold tracking-widest text-slate-400 uppercase"
+    >
+      {formattedDate}
+    </time>
+
+    <h2
+      class="my-2 text-xl font-bold text-slate-800 transition-colors group-hover:text-blue-600"
+    >
       {title}
-    </h3>
+    </h2>
+
+    <p class="mb-4 flex-grow text-sm text-slate-600">
+      {description}
+    </p>
+
+    {/* Tags: Mapeamos el array que viene del Markdown */}
+    <div class="mt-auto flex flex-wrap gap-2">
+      {
+        tags.map((tag) => (
+          <span class="rounded bg-slate-100 px-2 py-1 font-mono text-[10px] text-slate-500">
+            #{tag}
+          </span>
+        ))
+      }
+    </div>
   </a>
-
-  <div class="mt-4 flex flex-wrap gap-1">
-    <span class="rounded-full bg-purple-100 px-2.5 py-0.5 text-xs whitespace-nowrap text-purple-600">
-      {tags}
-    </span>
-
-  </div>
-</article>
+</li>

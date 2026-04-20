@@ -1,10 +1,22 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
-import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from "astro/config";
+import tailwindcss from "@tailwindcss/vite";
+
+import mdx from "@astrojs/mdx";
+
+import react from "@astrojs/react";
 
 // https://astro.build/config
 export default defineConfig({
-    vite: {
+  vite: {
     plugins: [tailwindcss()],
   },
+
+  integrations: [mdx({
+    // Añadimos la configuración de Shiki aquí
+    shikiConfig: {
+      theme: "dracula", // Puedes usar 'github-dark', 'nord', etc.
+      wrap: true, // Para que el código largo no se salga de la pantalla
+    },
+  }), react()],
 });
