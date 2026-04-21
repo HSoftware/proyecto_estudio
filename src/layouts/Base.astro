@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import BaseHead from "../components/BaseHead.astro";
 
 interface Props {
   title: string;
@@ -8,13 +9,8 @@ interface Props {
 const { title } = Astro.props;
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-  </head>
+<html lang="es">
+  <BaseHead title="AstroTips" description="My first page" />
   <body class="bg-slate-900 text-slate-400">
     <div class="mx-auto mt-4 flex max-w-xl p-4 md:p-8">
       <divc class="rounded-lg bg-white p-4 shadow">
